@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloom Flower</title>
+
+<style>
+body{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  background:#f0f8ff;
+  margin:0;
+  font-family:Arial, sans-serif;
+}
+
+.flower{
+  position:relative;
+  width:200px;
+  height:200px;
+  cursor:pointer;
+}
+
+.petal{
+  position:absolute;
+  width:80px;
+  height:120px;
+  background:#ff69b4;
+  border-radius:50%;
+  top:40px;
+  left:60px;
+  transform-origin:bottom center;
+  transition: all 0.8s ease;
+}
+
+/* Closed flower (all petals stacked) */
+.petal:nth-child(1){ transform:rotate(0deg) scale(0.4); }
+.petal:nth-child(2){ transform:rotate(0deg) scale(0.4); }
+.petal:nth-child(3){ transform:rotate(0deg) scale(0.4); }
+.petal:nth-child(4){ transform:rotate(0deg) scale(0.4); }
+.petal:nth-child(5){ transform:rotate(0deg) scale(0.4); }
+
+/* Bloomed state */
+.flower.bloom .petal:nth-child(1){ transform:rotate(0deg) translateY(-60px); }
+.flower.bloom .petal:nth-child(2){ transform:rotate(72deg) translateY(-60px); }
+.flower.bloom .petal:nth-child(3){ transform:rotate(144deg) translateY(-60px); }
+.flower.bloom .petal:nth-child(4){ transform:rotate(216deg) translateY(-60px); }
+.flower.bloom .petal:nth-child(5){ transform:rotate(288deg) translateY(-60px); }
+
+.center{
+  position:absolute;
+  width:80px;
+  height:80px;
+  background:gold;
+  border-radius:50%;
+  top:60px;
+  left:60px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:10px;
+  font-size:14px;
+  opacity:0;
+  transition: opacity 0.6s ease;
+}
+
+/* Show text when bloomed */
+.flower.bloom .center{
+  opacity:1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="flower" onclick="toggleBloom(this)">
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+
+  <div class="center">
+    Hiii my love, mahal na mahal kita hehe.
+     sorry din kasi minsan dissapointed ka sakin.
+     thank you for making me feel special everyday.
+     love na love kita mwaaaa
+  </div>
+</div>
+
+<script>
+function toggleBloom(flower){
+  flower.classList.toggle("bloom");
+}
+</script>
+
+</body>
+</html>
